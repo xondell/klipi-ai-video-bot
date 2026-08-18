@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05060a">
+<meta name="description" content="KLIPI — Telegram AI music-video generation with Gemini, Wan 2.1 and FFmpeg.">
+<title>KLIPI — AI Music Video Generator</title>
+<style>
+:root{--bg:#05060a;--p:#11131d;--t:#f8f9fc;--m:#9fa6b7;--l:#ffffff16;--v:#8b5cf6;--c:#22d3ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--t);font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 12% 0,#32166a55,transparent 34rem),radial-gradient(circle at 90% 15%,#22d3ee22,transparent 32rem),var(--bg)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;opacity:.2;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(#000,transparent 90%)}
+a{color:inherit;text-decoration:none}.w{width:min(1160px,calc(100% - 32px));margin:auto}nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:950;letter-spacing:.14em}.brand i{font-style:normal;display:inline-grid;place-items:center;width:35px;height:35px;border-radius:12px;margin-right:9px;background:linear-gradient(135deg,var(--v),var(--c));box-shadow:0 0 35px #8b5cf655}
+.btn{display:inline-block;padding:12px 17px;border:1px solid var(--l);border-radius:14px;background:#ffffff0b;font-weight:800}.btn.primary{border:0;background:linear-gradient(135deg,#7c3aed,#258bd8)}
+.hero{min-height:760px;display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}.badge{display:inline-block;padding:8px 11px;border:1px solid #8b5cf64d;border-radius:999px;background:#8b5cf617;color:#d8caff;font-size:12px;font-weight:900;letter-spacing:.06em}
+h1{font-size:clamp(54px,8vw,96px);line-height:.9;letter-spacing:-.07em;margin:26px 0 22px}.grad{color:transparent;background:linear-gradient(105deg,#fff,#bcaaff 45%,#67e8f9);background-clip:text;-webkit-background-clip:text}.lead,.sub{color:var(--m);line-height:1.6}.lead{font-size:21px;max-width:690px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:29px}
+.orbit{min-height:500px;position:relative;display:grid;place-items:center}.core{width:245px;height:245px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#8b5cf699,#17132d 50%,#0a0d14 74%);border:1px solid #c4b5fd33;box-shadow:0 0 90px #8b5cf62c}.core b{font-size:34px}.core span{display:block;color:#a9afbf;font-size:13px}.tag{position:absolute;padding:11px 13px;border:1px solid var(--l);border-radius:13px;background:#0a0d14dd;font-size:12px;font-weight:850}.t1{top:8%;left:22%}.t2{right:0;top:42%}.t3{bottom:8%;left:30%}.t4{left:0;top:53%}
+section{padding:92px 0}.k{color:#a78bfa;font-size:12px;font-weight:950;letter-spacing:.16em;text-transform:uppercase}h2{font-size:clamp(36px,5vw,58px);line-height:1.02;letter-spacing:-.05em;margin:10px 0 14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:36px}.card{padding:24px;border:1px solid var(--l);border-radius:21px;background:#11131db8;box-shadow:0 28px 80px #0007}.card small{color:#777e90;font:800 11px ui-monospace,monospace}.ico{font-size:28px;margin:17px 0 12px}.card h3{margin:0 0 7px}.card p{margin:0;color:var(--m);font-size:14px;line-height:1.55}
+.providers{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:36px}.provider{min-height:315px}.provider h3{font-size:29px;margin:20px 0 9px}.provider ul{color:var(--m);line-height:1.85}.price{font-size:44px;font-weight:950;margin-top:20px}.formats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}.ratio{font-size:31px;font-weight:950}
+.term{margin-top:36px;border:1px solid var(--l);border-radius:22px;background:#080a10;overflow:auto;box-shadow:0 28px 80px #0008}.code{padding:26px;font:13px/1.9 ui-monospace,monospace;color:#cbd3df;white-space:pre}.p{color:#bca7ff}.c{color:#67e8f9}.g{color:#7ee39b}.d{color:#626979}
+.cta{margin:80px 0 100px;padding:48px 22px;text-align:center;border:1px solid #8b5cf638;border-radius:29px;background:linear-gradient(135deg,#8b5cf621,#22d3ee10)}footer{padding:28px 0 40px;border-top:1px solid var(--l);display:flex;justify-content:space-between;color:#757c8e;font-size:13px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid,.formats{grid-template-columns:1fr 1fr}.orbit{min-height:430px}}@media(max-width:620px){.grid,.formats,.providers{grid-template-columns:1fr}.orbit{min-height:360px}.core{width:200px;height:200px}.t1{left:5%}.t2{right:-2%}.t3{left:25%}.t4{left:-2%}footer{flex-direction:column;gap:8px}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><a class="brand" href="#"><i>✦</i>KLIPI</a><a class="btn primary" href="https://github.com/xondell/klipi-ai-video-bot">GitHub ↗</a></nav>
+<main>
+<section class="hero">
+<div>
+<div class="badge">✦ TELEGRAM · GEMINI · WAN 2.1 · FFMPEG</div>
+<h1>Hear the track.<br><span class="grad">Build the world.</span></h1>
+<p class="lead">KLIPI turns music, voice messages and audio files into complete AI-generated videos with beat-aware planning, local Wan generation, optional cloud providers and automatic final assembly.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/xondell/klipi-ai-video-bot">Explore source ↗</a><a class="btn" href="#pipeline">See pipeline ↓</a></div>
+</div>
+<div class="orbit">
+<div class="core"><div><b>KLIPI</b><span>audio → visual world</span></div></div>
+<div class="tag t1">🧠 Gemini reasoning</div><div class="tag t2">🎬 Wan 2.1 / Veo</div><div class="tag t3">🎞 FFmpeg assembly</div><div class="tag t4">🥁 Beat-aware storyboard</div>
+</div>
+</section>
+
+<section id="pipeline">
+<div class="k">Generation pipeline</div><h2>More than prompt → video.</h2><p class="sub">KLIPI builds a structured production plan before scene generation starts.</p>
+<div class="grid">
+<div class="card"><small>01 / LISTEN</small><div class="ico">🎵</div><h3>Analyze audio</h3><p>FFprobe + Librosa extract structure; Gemini adds semantic understanding.</p></div>
+<div class="card"><small>02 / DIRECT</small><div class="ico">🧠</div><h3>Build a concept</h3><p>Generate creative direction, continuity rules and a Visual Bible.</p></div>
+<div class="card"><small>03 / STORYBOARD</small><div class="ico">🥁</div><h3>Follow the track</h3><p>Scenes follow duration, rhythm, energy and musical structure.</p></div>
+<div class="card"><small>04 / GENERATE</small><div class="ico">⚡</div><h3>Render scenes</h3><p>Use local WanGP/Wan 2.1 or an explicitly selected cloud model.</p></div>
+<div class="card"><small>05 / RESUME</small><div class="ico">♻️</div><h3>Cache work</h3><p>Persistent state and SHA-256 cache let projects survive restarts.</p></div>
+<div class="card"><small>06 / NORMALIZE</small><div class="ico">📐</div><h3>Fit timeline</h3><p>FFmpeg crops, scales, trims and pads scenes to the final target.</p></div>
+<div class="card"><small>07 / REMUX</small><div class="ico">🎧</div><h3>Restore audio</h3><p>The original uploaded audio is remuxed onto the final video.</p></div>
+<div class="card"><small>08 / DELIVER</small><div class="ico">📱</div><h3>Return to Telegram</h3><p>The completed MP4 returns to the same chat workflow.</p></div>
+</div>
+</section>
+
+<section>
+<div class="k">Generation providers</div><h2>Local by design. Cloud by choice.</h2>
+<div class="providers">
+<div class="card provider"><small>🖥 LOCAL</small><h3>Wan 2.1 through WanGP</h3><p class="sub">Low-VRAM local video generation for compatible NVIDIA GPUs.</p><ul><li>Wan 2.1 T2V 1.3B</li><li>Optional Wan Fun InP I2V</li><li>6 GB-class low-memory profile</li><li>Serialized local generation</li><li>No hidden paid fallback</li></ul><div class="price">$0.00</div><small>LOCAL VIDEO API COST</small></div>
+<div class="card provider"><small>☁ OPTIONAL CLOUD</small><h3>Gemini Omni / Veo</h3><p class="sub">Cloud providers are selected explicitly.</p><ul><li>Gemini Omni video path</li><li>Veo Lite / Fast / Quality registry</li><li>Provider selection via configuration</li><li>Useful without local GPU generation</li><li>Cloud pricing can change</li></ul></div>
+</div>
+</section>
+
+<section>
+<div class="k">Output formats</div><h2>Publish where your audience is.</h2>
+<div class="formats">
+<div class="card"><div class="ratio">16:9</div><p>YouTube · presentations</p><small>1280×720</small></div>
+<div class="card"><div class="ratio">9:16</div><p>Reels · TikTok · Shorts</p><small>720×1280</small></div>
+<div class="card"><div class="ratio">1:1</div><p>Square social</p><small>720×720</small></div>
+<div class="card"><div class="ratio">4:5</div><p>Portrait feed</p><small>720×900</small></div>
+</div>
+</section>
+
+<section>
+<div class="k">System</div><h2>A modular path from chat to render.</h2>
+<div class="term"><div class="code"><span class="d">01</span>  <span class="p">telegram</span>       → aiogram 3 project workflow
+<span class="d">02</span>  <span class="p">audio</span>          → FFprobe + Librosa DSP
+<span class="d">03</span>  <span class="p">reasoning</span>      → Gemini concept + Visual Bible
+<span class="d">04</span>  <span class="p">storyboard</span>     → beat-aware scene plan
+<span class="d">05</span>  <span class="c">local_video</span>    → WanGP + Wan 2.1 T2V 1.3B
+<span class="d">06</span>  <span class="c">cloud_video</span>    → Gemini Omni / Veo [optional]
+<span class="d">07</span>  <span class="g">persistence</span>    → SQLite + scene state + SHA-256 cache
+<span class="d">08</span>  <span class="g">assembly</span>       → FFmpeg normalize + remux
+<span class="d">09</span>  <span class="g">delivery</span>       → final MP4 in Telegram</div></div>
+</section>
+
+<div class="cta"><div class="k">Open source</div><h2>See the actual implementation.</h2><p class="sub">Bot, local AI installer, provider layer, tests and project site live in one repository.</p><div class="actions" style="justify-content:center"><a class="btn primary" href="https://github.com/xondell/klipi-ai-video-bot">Open KLIPI on GitHub ↗</a></div></div>
+</main>
+<footer><span>KLIPI · AI music-video generator</span><span>Telegram · Gemini · Wan 2.1 · FFmpeg</span></footer>
+</div>
+</body>
+</html>
