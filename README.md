@@ -257,6 +257,14 @@ ckpts/
 - [ ] optional web dashboard
 - [ ] multi-user deployment hardening
 
+## Configuration and implementation guide
+
+Use [.env.example](.env.example) as the configuration reference and [app/main.py](app/main.py) for the command-line entry point. The cloud setup and the local Wan setup are separate paths; choose one before installing model assets.
+
+[requirements.txt](requirements.txt) lists Python dependencies, [docker-compose.yml](docker-compose.yml) contains the container setup, and [.github/workflows/tests.yml](.github/workflows/tests.yml) defines the automated checks.
+
+The diagnostic command is `python -m app.main doctor`; starting the bot uses `python -m app.main run`. Generating a video additionally requires the configured model/provider and credentials described above.
+
 ---
 
 <div align="center">
