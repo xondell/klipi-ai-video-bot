@@ -274,3 +274,17 @@ The diagnostic command is `python -m app.main doctor`; starting the bot uses `py
 [🌐 Website](https://xondell.github.io/klipi-ai-video-bot/) · [📦 Repository](https://github.com/xondell/klipi-ai-video-bot)
 
 </div>
+
+## Локальная проверка текущей копии
+
+Из корня репозитория:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Откройте [http://127.0.0.1:8000](http://127.0.0.1:8000). Команда обслуживает статические файлы; она не запускает отдельный API или обработчик заявок.
+
+Файлы точки входа: [docs/404.html](docs/404.html) · [docs/index.html](docs/index.html).
+
+После правок проверьте переходы, кнопки и узкий экран. Если используются 3D-сцены, дополнительно проверьте вращение, масштаб и режим без WebGL.
